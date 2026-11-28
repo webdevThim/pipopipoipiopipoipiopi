@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beige &amp; Pink Lily Bouquet with Ribbon</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(ellipse at 50% 42%, #f7f0e6 0%, #eee3d3 56%, #dfcfba 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #autumn-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .falling-leaf {
+      position: absolute;
+      top: -60px;
+      opacity: 0;
+      animation: fallDown var(--dur) linear var(--delay) infinite;
+    }
+
+    .falling-leaf svg {
+      width: var(--size);
+      height: var(--size);
+      animation: leafFlutter var(--sway-dur) ease-in-out infinite alternate;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-40px) translateX(0); opacity: 0; }
+      10% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(108vh) translateX(var(--drift)); opacity: 0; }
+    }
+
+    @keyframes leafFlutter {
+      0% { transform: rotate(-28deg) rotateY(0deg) scale(0.95); }
+      50% { transform: rotate(15deg) rotateY(45deg) scale(1.05); }
+      100% { transform: rotate(35deg) rotateY(-30deg) scale(0.95); }
+    }
+
+    .bouquet-wrap {
+      position: relative;
+      z-index: 2;
+      width: 92vmin;
+      max-width: 720px;
+      height: 92vmin;
+      max-height: 720px;
+      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.75));
+    }
+
+    svg#bouquet {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .stem-unit {
+      transform-origin: 300px 585px;
+      animation: stemSway var(--sway-speed) ease-in-out var(--sway-delay) infinite alternate;
+    }
+
+    .stem-path {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+      animation: growStem var(--grow-dur) cubic-bezier(0.35, 0, 0.25, 1) var(--grow-delay) forwards;
+    }
+
+    .flower-head {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.05) rotate(-18deg);
+      animation: bloomAtTip 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--bloom-delay) forwards;
+    }
+
+    .side-leaf { display: none; }
+
+    .foliage-sprig {
+      opacity: 0;
+      animation: foliageAppear 0.9s ease-out 1.05s forwards;
+    }
+
+    @keyframes foliageAppear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .foliage-sprig .sprig-leaf {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    .ribbon-group {
+      transform-origin: 300px 535px;
+      opacity: 0;
+      transform: scale(0.2);
+      animation: tieRibbon 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .ribbon-tail {
+      transform-origin: 300px 538px;
+      animation: tailSway 4.8s ease-in-out 1.5s infinite alternate;
+    }
+
+    @keyframes growStem {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes bloomAtTip {
+      0% { opacity: 0; transform: scale(0.05) rotate(-18deg); }
+      35% { opacity: 1; }
+      75% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes popLeaf {
+      0% { opacity: 0; transform: var(--leaf-tf) scale(0.1); }
+      100% { opacity: 1; transform: var(--leaf-tf) scale(1); }
+    }
+
+    @keyframes stemSway {
+      0% { transform: rotate(calc(var(--sway-deg) * -1)); }
+      100% { transform: rotate(var(--sway-deg)); }
+    }
+
+    @keyframes tieRibbon {
+      0% { opacity: 0; transform: scale(0.2); }
+      75% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes tailSway {
+      0% { transform: rotate(-2.5deg); }
+      100% { transform: rotate(2.5deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="autumn-layer"></div>
+
+  <div class="bouquet-wrap">
+    <svg id="bouquet" viewBox="0 0 600 640">
+      <defs>
+        <radialGradient id="beigePetal" cx="50%" cy="88%" r="85%">
+          <stop offset="0%" stop-color="#9e996b" />
+          <stop offset="22%" stop-color="#d4be94" />
+          <stop offset="55%" stop-color="#f3e5d0" />
+          <stop offset="85%" stop-color="#fbf3e8" />
+          <stop offset="100%" stop-color="#e3ceb2" />
+        </radialGradient>
+
+        <radialGradient id="pinkPetal" cx="50%" cy="88%" r="85%">
+          <stop offset="0%" stop-color="#9e876c" />
+          <stop offset="22%" stop-color="#de96a4" />
+          <stop offset="55%" stop-color="#f7c1cc" />
+          <stop offset="85%" stop-color="#fde3e8" />
+          <stop offset="100%" stop-color="#ebb0bc" />
+        </radialGradient>
+
+        <radialGradient id="peonyOuter" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e894a5" />
+          <stop offset="65%" stop-color="#f8cad3" />
+          <stop offset="100%" stop-color="#fde8ec" />
+        </radialGradient>
+
+        <radialGradient id="peonyInner" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#c95d74" />
+          <stop offset="75%" stop-color="#ee9baa" />
+          <stop offset="100%" stop-color="#f7c4ce" />
+        </radialGradient>
+
+        <linearGradient id="budGrad" x1="0%" y1="100%" x2="25%" y2="0%">
+          <stop offset="0%" stop-color="#587a42" />
+          <stop offset="32%" stop-color="#cfa37e" />
+          <stop offset="75%" stop-color="#edc0bc" />
+          <stop offset="100%" stop-color="#faebe6" />
+        </linearGradient>
+
+        <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#16291d" />
+          <stop offset="55%" stop-color="#2e5230" />
+          <stop offset="100%" stop-color="#5c8a56" />
+        </linearGradient>
+
+        <!-- Satin Ribbon Gradients -->
+        <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5dce0" />
+          <stop offset="45%" stop-color="#dfa6b0" />
+          <stop offset="100%" stop-color="#b57480" />
+        </linearGradient>
+
+        <linearGradient id="ribbonFold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#9e5e6a" />
+          <stop offset="50%" stop-color="#c98995" />
+          <stop offset="100%" stop-color="#874c57" />
+        </linearGradient>
+
+        <g id="b-petal">
+          <path d="M 0,0 C -24,-34 -30,-96 0,-136 C 30,-96 24,-34 0,0 Z" fill="url(#beigePetal)" stroke="#cbb496" stroke-width="0.7" />
+          <path d="M 0,-4 C -5,-42 -4,-88 0,-126 C 4,-88 5,-42 0,-4 Z" fill="#cfb07c" opacity="0.55" />
+          <path d="M 0,-12 Q -12,-65 -5,-118 M 0,-12 Q 12,-65 5,-118 M 0,-25 Q -18,-72 -11,-105 M 0,-25 Q 18,-72 11,-105" fill="none" stroke="#c7b093" stroke-width="0.55" opacity="0.55" />
+          <circle cx="-5" cy="-32" r="1.4" fill="#5e211b" />
+          <circle cx="6" cy="-38" r="1.6" fill="#5e211b" />
+          <circle cx="-8" cy="-48" r="1.3" fill="#5e211b" />
+          <circle cx="4" cy="-52" r="1.5" fill="#5e211b" />
+          <circle cx="-3" cy="-64" r="1.4" fill="#5e211b" />
+          <circle cx="8" cy="-66" r="1.2" fill="#5e211b" />
+        </g>
+
+        <g id="p-petal">
+          <path d="M 0,0 C -24,-34 -30,-96 0,-136 C 30,-96 24,-34 0,0 Z" fill="url(#pinkPetal)" stroke="#d99aa7" stroke-width="0.7" />
+          <path d="M 0,-4 C -5,-42 -4,-88 0,-126 C 4,-88 5,-42 0,-4 Z" fill="#cf6b7e" opacity="0.5" />
+          <path d="M 0,-12 Q -12,-65 -5,-118 M 0,-12 Q 12,-65 5,-118 M 0,-25 Q -18,-72 -11,-105 M 0,-25 Q 18,-72 11,-105" fill="none" stroke="#d48c9a" stroke-width="0.55" opacity="0.55" />
+          <circle cx="-5" cy="-32" r="1.4" fill="#6e162b" />
+          <circle cx="6" cy="-38" r="1.6" fill="#6e162b" />
+          <circle cx="-8" cy="-48" r="1.3" fill="#6e162b" />
+          <circle cx="4" cy="-52" r="1.5" fill="#6e162b" />
+          <circle cx="-3" cy="-64" r="1.4" fill="#6e162b" />
+          <circle cx="8" cy="-66" r="1.2" fill="#6e162b" />
+        </g>
+
+        <g id="stamens">
+          <g stroke="#9bb362" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <path d="M 0,0 Q -15,-36 -23,-58" />
+            <path d="M 0,0 Q 13,-42 19,-64" />
+            <path d="M 0,0 Q -26,-16 -45,-21" />
+            <path d="M 0,0 Q 26,-12 46,-14" />
+            <path d="M 0,0 Q 5,-46 2,-70" />
+            <path d="M 0,0 Q -6,-48 -8,-76" stroke="#789944" stroke-width="2.3" />
+          </g>
+          <ellipse cx="-24" cy="-59" rx="5.2" ry="2.3" transform="rotate(-25 -24 -59)" fill="#852219" />
+          <ellipse cx="20" cy="-65" rx="5.2" ry="2.3" transform="rotate(20 20 -65)" fill="#852219" />
+          <ellipse cx="-46" cy="-21" rx="5.2" ry="2.3" transform="rotate(-70 -46 -21)" fill="#852219" />
+          <ellipse cx="47" cy="-14" rx="5.2" ry="2.3" transform="rotate(75 47 -14)" fill="#852219" />
+          <ellipse cx="2" cy="-71" rx="5.2" ry="2.3" transform="rotate(5 2 -71)" fill="#852219" />
+          <circle cx="-8" cy="-77" r="3.2" fill="#b8cc7a" />
+        </g>
+
+        <g id="beige-lily">
+          <use href="#b-petal" transform="rotate(30) scale(0.95)" />
+          <use href="#b-petal" transform="rotate(150) scale(0.95)" />
+          <use href="#b-petal" transform="rotate(270) scale(0.95)" />
+          <use href="#b-petal" transform="rotate(-30)" />
+          <use href="#b-petal" transform="rotate(90)" />
+          <use href="#b-petal" transform="rotate(210)" />
+          <circle cx="0" cy="0" r="9" fill="#8ea352" opacity="0.85" />
+          <use href="#stamens" />
+        </g>
+
+        <g id="pink-lily">
+          <use href="#p-petal" transform="rotate(30) scale(0.95)" />
+          <use href="#p-petal" transform="rotate(150) scale(0.95)" />
+          <use href="#p-petal" transform="rotate(270) scale(0.95)" />
+          <use href="#p-petal" transform="rotate(-30)" />
+          <use href="#p-petal" transform="rotate(90)" />
+          <use href="#p-petal" transform="rotate(210)" />
+          <circle cx="0" cy="0" r="9" fill="#8ea352" opacity="0.85" />
+          <use href="#stamens" />
+        </g>
+
+        <g id="peony">
+          <circle cx="-13" cy="-10" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="13" cy="-10" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="-14" cy="10" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="14" cy="10" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="0" cy="-16" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="0" cy="16" r="15" fill="url(#peonyOuter)" stroke="#e6a3b1" stroke-width="0.6" />
+          <circle cx="-8" cy="-6" r="11" fill="url(#peonyInner)" stroke="#dc8597" stroke-width="0.6" />
+          <circle cx="8" cy="-6" r="11" fill="url(#peonyInner)" stroke="#dc8597" stroke-width="0.6" />
+          <circle cx="-7" cy="8" r="11" fill="url(#peonyInner)" stroke="#dc8597" stroke-width="0.6" />
+          <circle cx="7" cy="8" r="11" fill="url(#peonyInner)" stroke="#dc8597" stroke-width="0.6" />
+          <circle cx="0" cy="0" r="8.5" fill="#f7bec9" stroke="#cf697e" stroke-width="0.7" />
+          <circle cx="-2.5" cy="-2" r="1.3" fill="#f7d668" />
+          <circle cx="2.5" cy="-1.5" r="1.3" fill="#f7d668" />
+          <circle cx="0" cy="2.5" r="1.3" fill="#f7d668" />
+        </g>
+
+        <g id="bud">
+          <path d="M 0,0 C -14,-28 -16,-74 0,-104 C 16,-74 14,-28 0,0 Z" fill="url(#budGrad)" />
+          <path d="M 0,-6 C -4,-36 -4,-72 0,-98" fill="none" stroke="#b07b63" stroke-width="1.2" opacity="0.6" />
+        </g>
+
+        <g id="leaf">
+          <path d="M 0,0 C -19,-40 -17,-98 0,-145 C 17,-98 19,-40 0,0 Z" fill="url(#leafGrad)" />
+          <path d="M 0,0 L 0,-140" stroke="#78a66a" stroke-width="1" opacity="0.5" />
+        </g>
+      </defs>
+
+      <!-- Dynamic Stems, Leaves & Flowers -->
+      <g id="bouquet-layers"></g>
+
+      <!-- Silk Satin Ribbon Bow Tied Around Stems -->
+      <g class="ribbon-group">
+        <!-- Back Ribbon Wrap -->
+        <path d="M 278,530 Q 300,524 322,530 L 320,544 Q 300,538 280,544 Z" fill="url(#ribbonFold)" />
+
+        <!-- Flowing Ribbon Tails -->
+        <g class="ribbon-tail">
+          <path d="M 294,538 Q 272,575 256,618 L 272,612 L 280,624 Q 290,582 300,540 Z" fill="url(#ribbonMain)" stroke="#a86874" stroke-width="0.6" />
+          <path d="M 306,538 Q 328,575 344,618 L 328,612 L 320,624 Q 310,582 300,540 Z" fill="url(#ribbonMain)" stroke="#a86874" stroke-width="0.6" />
+        </g>
+
+        <!-- Left & Right Bow Loops -->
+        <path d="M 296,535 C 255,505 232,522 242,544 C 250,560 278,548 296,538 Z" fill="url(#ribbonMain)" stroke="#a86874" stroke-width="0.7" />
+        <path d="M 292,536 C 266,522 252,530 258,540 C 264,546 280,541 292,537 Z" fill="url(#ribbonFold)" opacity="0.65" />
+        <path d="M 304,535 C 345,505 368,522 358,544 C 350,560 322,548 304,538 Z" fill="url(#ribbonMain)" stroke="#a86874" stroke-width="0.7" />
+        <path d="M 308,536 C 334,522 348,530 342,540 C 336,546 320,541 308,537 Z" fill="url(#ribbonFold)" opacity="0.65" />
+
+        <!-- Front Wrap Band & Center Knot -->
+        <path d="M 278,530 Q 300,536 322,530 L 320,544 Q 300,550 280,544 Z" fill="url(#ribbonMain)" stroke="#a86874" stroke-width="0.7" />
+        <rect x="291" y="527" width="18" height="20" rx="5" fill="url(#ribbonMain)" stroke="#9e5e6a" stroke-width="0.8" />
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    const svgEl = document.getElementById("bouquet");
+    const svgNS = svgEl.namespaceURI;
+    const layers = document.getElementById("bouquet-layers");
+
+    // A small, connected foliage sprig at the bouquet's stem junction.
+    const sprig = document.createElementNS(svgNS, "g");
+    sprig.setAttribute("class", "foliage-sprig");
+    sprig.style.animationDelay = "1.05s";
+
+    const sprigStem = document.createElementNS(svgNS, "path");
+    sprigStem.setAttribute("d", "M 300,535 Q 294,508 300,477");
+    sprigStem.setAttribute("fill", "none");
+    sprigStem.setAttribute("stroke", "#294b2d");
+    sprigStem.setAttribute("stroke-width", "4");
+    sprigStem.setAttribute("stroke-linecap", "round");
+    sprig.appendChild(sprigStem);
+
+    [
+      { x: 296, y: 515, r: -62, s: 0.34 },
+      { x: 300, y: 500, r: 8, s: 0.36 },
+      { x: 303, y: 517, r: 62, s: 0.32 }
+    ].forEach((leaf) => {
+      const use = document.createElementNS(svgNS, "use");
+      use.setAttribute("href", "#leaf");
+      use.setAttribute("transform",
+        `translate(${leaf.x},${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`);
+      use.setAttribute("opacity", "0.98");
+      sprig.appendChild(use);
+    });
+
+    layers.appendChild(sprig);
+
+    const stems = [
+      { sx: 295, sy: 595, cx: 190, cy: 380, tx: 120, ty: 225, type: "peony", sc: 0.95, rot: -15, dur: 1.0, del: 0.05, sway: 2.4, sdur: 5.2, leaves: [{ t: 0.55, rot: -75, sc: 0.95 }] },
+      { sx: 305, sy: 595, cx: 410, cy: 360, tx: 485, ty: 205, type: "peony", sc: 1.0, rot: 20, dur: 1.05, del: 0.1, sway: 2.3, sdur: 5.5, leaves: [{ t: 0.55, rot: 70, sc: 0.95 }] },
+      { sx: 292, sy: 595, cx: 150, cy: 430, tx: 95, ty: 315, type: "peony", sc: 0.85, rot: -30, dur: 0.95, del: 0.2, sway: 2.6, sdur: 4.9, leaves: [{ t: 0.6, rot: -105, sc: 1.05 }] },
+      { sx: 308, sy: 595, cx: 455, cy: 420, tx: 510, ty: 310, type: "peony", sc: 0.9, rot: 35, dur: 1.0, del: 0.25, sway: 2.5, sdur: 5.1, leaves: [{ t: 0.6, rot: 100, sc: 1.05 }] },
+      { sx: 296, sy: 595, cx: 245, cy: 340, tx: 225, ty: 155, type: "peony", sc: 0.85, rot: -8, dur: 1.1, del: 0.15, sway: 2.1, sdur: 5.8, leaves: [] },
+      { sx: 304, sy: 595, cx: 365, cy: 340, tx: 375, ty: 160, type: "peony", sc: 0.85, rot: 12, dur: 1.1, del: 0.18, sway: 2.2, sdur: 5.6, leaves: [] },
+
+      { sx: 297, sy: 595, cx: 215, cy: 350, tx: 165, ty: 175, type: "bud", sc: 0.95, rot: -24, dur: 1.15, del: 0.12, sway: 2.2, sdur: 5.4, leaves: [{ t: 0.5, rot: -50, sc: 0.9 }] },
+      { sx: 303, sy: 595, cx: 395, cy: 350, tx: 440, ty: 175, type: "bud", sc: 0.92, rot: 26, dur: 1.15, del: 0.22, sway: 2.3, sdur: 5.7, leaves: [{ t: 0.5, rot: 52, sc: 0.9 }] },
+      { sx: 306, sy: 595, cx: 435, cy: 440, tx: 480, ty: 365, type: "bud", sc: 0.88, rot: 62, dur: 1.0, del: 0.35, sway: 2.5, sdur: 5.0, leaves: [{ t: 0.55, rot: 125, sc: 1.0 }] },
+
+      { sx: 300, sy: 595, cx: 295, cy: 360, tx: 295, ty: 165, type: "pink-lily", sc: 0.84, rot: 10, dur: 1.25, del: 0.2, sway: 1.8, sdur: 6.2, leaves: [{ t: 0.45, rot: -35, sc: 0.95 }] },
+      { sx: 294, sy: 595, cx: 195, cy: 430, tx: 145, ty: 365, type: "beige-lily", sc: 0.82, rot: -38, dur: 1.15, del: 0.35, sway: 2.2, sdur: 5.6, leaves: [{ t: 0.5, rot: -120, sc: 1.1 }] },
+      { sx: 306, sy: 595, cx: 410, cy: 435, tx: 455, ty: 375, type: "pink-lily", sc: 0.82, rot: 36, dur: 1.15, del: 0.4, sway: 2.1, sdur: 5.9, leaves: [{ t: 0.5, rot: 120, sc: 1.1 }] },
+
+      { sx: 294, sy: 595, cx: 220, cy: 500, tx: 195, ty: 455, type: "peony", sc: 0.92, rot: -20, dur: 0.9, del: 0.45, sway: 2.0, sdur: 5.3, leaves: [{ t: 0.55, rot: -145, sc: 1.05 }] },
+      { sx: 306, sy: 595, cx: 380, cy: 500, tx: 405, ty: 455, type: "peony", sc: 0.92, rot: 22, dur: 0.9, del: 0.48, sway: 2.0, sdur: 5.4, leaves: [{ t: 0.55, rot: 145, sc: 1.05 }] },
+      { sx: 300, sy: 595, cx: 295, cy: 525, tx: 295, ty: 485, type: "peony", sc: 0.95, rot: 5, dur: 0.85, del: 0.55, sway: 1.7, sdur: 5.7, leaves: [{ t: 0.5, rot: -168, sc: 0.95 }, { t: 0.5, rot: 168, sc: 0.95 }] },
+
+      { sx: 296, sy: 595, cx: 245, cy: 410, tx: 215, ty: 270, type: "beige-lily", sc: 1.08, rot: -14, dur: 1.3, del: 0.3, sway: 1.9, sdur: 6.0, leaves: [{ t: 0.42, rot: -68, sc: 1.15 }] },
+      { sx: 304, sy: 595, cx: 360, cy: 400, tx: 390, ty: 255, type: "pink-lily", sc: 1.04, rot: 18, dur: 1.3, del: 0.42, sway: 1.9, sdur: 6.4, leaves: [{ t: 0.42, rot: 65, sc: 1.15 }] },
+      { sx: 301, sy: 595, cx: 335, cy: 475, tx: 345, ty: 385, type: "beige-lily", sc: 1.06, rot: 8, dur: 1.25, del: 0.52, sway: 1.8, sdur: 5.8, leaves: [{ t: 0.45, rot: 95, sc: 1.1 }] },
+      { sx: 298, sy: 595, cx: 260, cy: 485, tx: 245, ty: 405, type: "beige-lily", sc: 0.98, rot: -22, dur: 1.2, del: 0.6, sway: 2.0, sdur: 6.1, leaves: [{ t: 0.45, rot: -92, sc: 1.1 }] }
+    ];
+
+    stems.forEach((s, idx) => {
+      const unit = document.createElementNS(svgNS, "g");
+      unit.setAttribute("class", "stem-unit");
+      unit.style.setProperty("--sway-deg", `${s.sway}deg`);
+      unit.style.setProperty("--sway-speed", `${s.sdur}s`);
+      unit.style.setProperty("--sway-delay", `${(idx * 0.25) % 2}s`);
+
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", `M ${s.sx},${s.sy} Q ${s.cx},${s.cy} ${s.tx},${s.ty}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", idx % 2 === 0 ? "#28472c" : "#345937");
+      path.setAttribute("stroke-width", s.type.includes("lily") ? "6.5" : "4.5");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("class", "stem-path");
+
+      const approxLen = Math.hypot(s.tx - s.sx, s.ty - s.sy) * 1.15;
+      path.style.setProperty("--len", approxLen.toFixed(0));
+      path.style.setProperty("--grow-dur", `${s.dur}s`);
+      path.style.setProperty("--grow-delay", `${s.del}s`);
+      unit.appendChild(path);
+
+      // Add compact three-leaf sprigs to selected stems only.
+      // Each sprig is positioned directly on its stem and sways with it.
+      const foliageStemIndices = [0, 2, 4, 7, 9, 12, 15, 17];
+      if (foliageStemIndices.includes(idx)) {
+        const t = [0.43, 0.48, 0.52, 0.46, 0.50, 0.47, 0.43, 0.48][foliageStemIndices.indexOf(idx)];
+        const x = (1 - t) * (1 - t) * s.sx + 2 * (1 - t) * t * s.cx + t * t * s.tx;
+        const y = (1 - t) * (1 - t) * s.sy + 2 * (1 - t) * t * s.cy + t * t * s.ty;
+        const sprig = document.createElementNS(svgNS, "g");
+        sprig.setAttribute("class", "foliage-sprig");
+        sprig.style.animationDelay = `${(s.del + s.dur * t).toFixed(2)}s`;
+
+        const branch = document.createElementNS(svgNS, "path");
+        branch.setAttribute("d", "M 0,2 Q -3,-9 0,-20");
+        branch.setAttribute("fill", "none");
+        branch.setAttribute("stroke", "#294b2d");
+        branch.setAttribute("stroke-width", "3");
+        branch.setAttribute("stroke-linecap", "round");
+        sprig.appendChild(branch);
+
+        [
+          { x: -2, y: -7, r: -58, scale: 0.20 },
+          { x: 1, y: -12, r: 4, scale: 0.19 },
+          { x: 2, y: -8, r: 58, scale: 0.20 }
+        ].forEach(leaf => {
+          const leafUse = document.createElementNS(svgNS, "use");
+          leafUse.setAttribute("href", "#leaf");
+          leafUse.setAttribute("transform",
+            `translate(${leaf.x},${leaf.y}) rotate(${leaf.r}) scale(${leaf.scale})`);
+          sprig.appendChild(leafUse);
+        });
+
+        sprig.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+        unit.appendChild(sprig);
+      }
+
+      s.leaves.forEach(lf => {
+        const t = lf.t;
+        const lx = (1 - t) * (1 - t) * s.sx + 2 * (1 - t) * t * s.cx + t * t * s.tx;
+        const ly = (1 - t) * (1 - t) * s.sy + 2 * (1 - t) * t * s.cy + t * t * s.ty;
+
+        const leafUse = document.createElementNS(svgNS, "use");
+        leafUse.setAttribute("href", "#leaf");
+        leafUse.setAttribute("class", "side-leaf");
+        const tf = `translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) rotate(${lf.rot}) scale(${lf.sc})`;
+        leafUse.style.setProperty("--leaf-tf", tf);
+        leafUse.style.setProperty("--leaf-delay", `${(s.del + s.dur * t).toFixed(2)}s`);
+        unit.appendChild(leafUse);
+      });
+
+      const headAnchor = document.createElementNS(svgNS, "g");
+      headAnchor.setAttribute("transform", `translate(${s.tx}, ${s.ty}) rotate(${s.rot}) scale(${s.sc})`);
+
+      const flowerUse = document.createElementNS(svgNS, "use");
+      flowerUse.setAttribute("href", `#${s.type}`);
+      flowerUse.setAttribute("class", "flower-head");
+      flowerUse.style.setProperty("--bloom-delay", `${(s.del + s.dur - 0.05).toFixed(2)}s`);
+
+      headAnchor.appendChild(flowerUse);
+      unit.appendChild(headAnchor);
+      layers.appendChild(unit);
+    });
+
+    const autumnLayer = document.getElementById("autumn-layer");
+    const brownShades = [
+      { main: "#6e472b", vein: "#4a2e1b" },
+      { main: "#8c5832", vein: "#5e381d" },
+      { main: "#543824", vein: "#362214" },
+      { main: "#a66e38", vein: "#734920" },
+      { main: "#78442a", vein: "#4d2917" }
+    ];
+
+    for (let i = 0; i < 30; i++) {
+      const shade = brownShades[i % brownShades.length];
+      const leafDiv = document.createElement("div");
+      leafDiv.className = "falling-leaf";
+
+      // Evenly spaced, staggered lanes keep the leaves balanced left-to-right.
+      const leftPos = ((i * 37.7) % 100);
+      const size = 12 + Math.random() * 7;
+      const fallDur = 9 + Math.random() * 7;
+      const delay = Math.random() * 12;
+      const drift = (Math.random() - 0.5) * 110;
+      const swayDur = 2.5 + Math.random() * 2.2;
+
+      leafDiv.style.left = `${leftPos}vw`;
+      leafDiv.style.setProperty("--size", `${size}px`);
+      leafDiv.style.setProperty("--dur", `${fallDur}s`);
+      leafDiv.style.setProperty("--delay", `-${delay}s`);
+      leafDiv.style.setProperty("--drift", `${drift}px`);
+      leafDiv.style.setProperty("--sway-dur", `${swayDur}s`);
+
+      const leafSvg = document.createElementNS(svgNS, "svg");
+      leafSvg.setAttribute("viewBox", "0 0 40 40");
+
+      const leafBody = document.createElementNS(svgNS, "path");
+      leafBody.setAttribute("d", "M 20,2 C 30,10 34,24 20,36 C 6,24 10,10 20,2 Z");
+      leafBody.setAttribute("fill", shade.main);
+
+      const leafVein = document.createElementNS(svgNS, "path");
+      leafVein.setAttribute("d", "M 20,3 L 20,39 M 20,12 L 13,17 M 20,18 L 27,23 M 20,24 L 14,28");
+      leafVein.setAttribute("stroke", shade.vein);
+      leafVein.setAttribute("stroke-width", "1.3");
+      leafVein.setAttribute("stroke-linecap", "round");
+      leafVein.setAttribute("fill", "none");
+
+      leafSvg.appendChild(leafBody);
+      leafSvg.appendChild(leafVein);
+      leafDiv.appendChild(leafSvg);
+      autumnLayer.appendChild(leafDiv);
+    }
+  </script>
+</body>
+</html>
